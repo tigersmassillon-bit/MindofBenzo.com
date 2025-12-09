@@ -1,0 +1,203 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Facebook, Instagram, Spotify, Twitter, Mail, ShoppingBag } from "lucide-react";
+
+// Simple, single-file React component for a dark goth portfolio
+// - Uses Tailwind utility classes (Tailwind should be available in your project)
+// - Tailwind color utilities: black base, "text-pink-400" accents, and slate/gray for silver highlights
+// - Framer Motion for subtle entrance animations
+// Customize: replace images, links, and text with your own content.
+
+const socialLinks = [
+  { name: "Instagram", href: "https://instagram.com/yourhandle", icon: <Instagram size={18} /> },
+  { name: "Facebook", href: "https://facebook.com/yourhandle", icon: <Facebook size={18} /> },
+  { name: "Twitter", href: "https://twitter.com/yourhandle", icon: <Twitter size={18} /> },
+  { name: "Spotify", href: "https://open.spotify.com/artist/yourid", icon: <Spotify size={18} /> },
+  { name: "Shop", href: "#merch", icon: <ShoppingBag size={18} /> },
+  { name: "Contact", href: "mailto:you@domain.com", icon: <Mail size={18} /> },
+];
+
+const sampleArt = [
+  { id: 1, title: "Neon Dagger", src: "https://via.placeholder.com/800x800?text=Art+1" },
+  { id: 2, title: "Broken Heart", src: "https://via.placeholder.com/800x800?text=Art+2" },
+  { id: 3, title: "Weird Eye", src: "https://via.placeholder.com/800x800?text=Art+3" },
+  { id: 4, title: "Silver Skull", src: "https://via.placeholder.com/800x800?text=Art+4" },
+];
+
+const merch = [
+  { id: 1, name: "VD Tee — Black/Pink", price: "$28", img: "https://via.placeholder.com/400x400?text=Merch+1" },
+  { id: 2, name: "Vita Beanie", price: "$22", img: "https://via.placeholder.com/400x400?text=Merch+2" },
+];
+
+export default function PortfolioPage() {
+  return (
+    <div className="min-h-screen bg-black text-gray-200 antialiased">
+      <header className="max-w-6xl mx-auto py-12 px-6 flex items-center justify-between">
+        <div>
+          <motion.h1
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-6xl font-extrabold tracking-tight text-pink-400"
+          >
+            Benzo — <span className="text-slate-200 font-light">Vita Divina</span>
+          </motion.h1>
+          <p className="mt-2 text-sm text-slate-400 max-w-xl">
+            Urban-goth creator — fashion, photography, & noise. Styling dark, dreamy looks with neon pink
+            accents. Bookings, collabs, and commissions: <span className="text-pink-300">you@domain.com</span>
+          </p>
+        </div>
+
+        <nav className="flex gap-3 items-center">
+          {socialLinks.map((s) => (
+            <a
+              key={s.name}
+              href={s.href}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 px-3 py-2 rounded-md border border-slate-700 hover:border-pink-400 transition"
+              title={s.name}
+            >
+              <span className="text-slate-200">{s.icon}</span>
+              <span className="hidden md:inline text-sm text-slate-300">{s.name}</span>
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6 pb-24">
+        {/* HERO / Showcase */}
+        <section className="grid md:grid-cols-2 gap-8 items-center mb-12">
+          <div>
+            <motion.div
+              initial={{ opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="rounded-2xl overflow-hidden border border-slate-800"
+            >
+              <img
+                src="https://via.placeholder.com/1000x800?text=Hero+Photo"
+                alt="Hero"
+                className="w-full h-96 object-cover"
+              />
+            </motion.div>
+          </div>
+
+          <div className="space-y-6">
+            <motion.h2 initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-2xl font-bold text-slate-200">
+              Latest Projects & Mood
+            </motion.h2>
+            <p className="text-slate-400">
+              I mix high-fashion tailoring with punk energy — expect textures, asymmetry, and unexpected
+              neon. Here you’ll find my photography, ongoing music projects, and limited-run merch drops.
+            </p>
+
+            <div className="flex gap-3">
+              <a href="#portfolio" className="px-4 py-2 rounded-md border border-pink-400 text-pink-400">View
+                Art</a>
+              <a href="#music" className="px-4 py-2 rounded-md border border-slate-600 text-slate-200">Listen</a>
+            </div>
+
+            <div className="mt-2 text-sm text-slate-500">
+              <strong className="text-slate-200">Next drop:</strong> February 2026 — limited tees + pins.
+            </div>
+          </div>
+        </section>
+
+        {/* Portfolio Gallery */}
+        <section id="portfolio" className="mb-16">
+          <h3 className="text-xl font-semibold text-slate-200 mb-6">Art & Photography</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {sampleArt.map((a) => (
+              <motion.figure key={a.id} whileHover={{ scale: 1.02 }} className="bg-slate-900 rounded-lg overflow-hidden border border-slate-800">
+                <img src={a.src} alt={a.title} className="w-full h-56 object-cover" />
+                <figcaption className="p-3 text-sm text-slate-400">{a.title}</figcaption>
+              </motion.figure>
+            ))}o
+          </div>
+        </section>
+
+        {/* Music & Projects */}
+        <section id="music" className="mb-16">
+          <h3 className="text-xl font-semibold text-slate-200 mb-4">Music & Projects</h3>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="rounded-lg p-6 border border-slate-800 bg-slate-950">
+              <h4 className="font-semibold text-slate-100">Latest Single: "Midnight Knife"</h4>
+              <p className="text-slate-400 text-sm mt-2">Darkwave / noise track produced in my studio. Available on streaming platforms.</p>
+
+              {/* Placeholder: replace src with your embed */}
+              <div className="mt-4">
+                <iframe
+                  title="Music"
+                  src="https://bandcamp.com/EmbeddedPlayer/album=0000/size=large/bgcol=000000/linkcol=ffffff/tracklist=false/transparent=true/"
+                  style={{ border: 0, width: "100%", height: 120 }}
+                ></iframe>
+              </div>
+            </div>
+
+            <div className="rounded-lg p-6 border border-slate-800 bg-slate-950">
+              <h4 className="font-semibold text-slate-100">Ongoing Projects</h4>
+              <ul className="mt-3 text-slate-400 list-disc list-inside">
+                <li>Fashion capsule: "Urban Occult" — pattern tests & sample fittings</li>
+                <li>Photography zine — shooting locations & model callouts</li>
+                <li>Collab with visual artist X — drop scheduled Q1 2026</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Merch */}
+        <section id="merch" className="mb-16">
+          <h3 className="text-xl font-semibold text-slate-200 mb-6">Merch</h3>
+          <div className="grid md:grid-cols-2 gap-6">
+            {merch.map((m) => (
+              <div key={m.id} className="rounded-lg overflow-hidden border border-slate-800 bg-slate-900 p-4 flex gap-4 items-center">
+                <img src={m.img} alt={m.name} className="w-32 h-32 object-cover rounded" />
+                <div>
+                  <div className="font-medium text-slate-100">{m.name}</div>
+                  <div className="text-sm text-slate-400 mt-1">{m.price}</div>
+                  <div className="mt-3 flex gap-2">
+                    <button className="px-3 py-2 rounded border border-pink-400 text-pink-400">Buy</button>
+                    <button className="px-3 py-2 rounded border border-slate-700 text-slate-300">Details</button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Updates / Blog */}
+        <section id="updates" className="mb-24">
+          <h3 className="text-xl font-semibold text-slate-200 mb-6">Updates</h3>
+          <div className="space-y-4">
+            <article className="rounded-lg p-4 border border-slate-800 bg-slate-950">
+              <h5 className="font-semibold text-slate-100">Studio open for bookings — Dec 2025</h5>
+              <p className="text-slate-400 text-sm mt-2">I’m taking limited portrait & editorial shoots. DM or email to lock in a slot.</p>
+            </article>
+
+            <article className="rounded-lg p-4 border border-slate-800 bg-slate-950">
+              <h5 className="font-semibold text-slate-100">New zine release — Jan 2026</h5>
+              <p className="text-slate-400 text-sm mt-2">A curated zine of my photography and short prose — small run, handcrafted packaging.</p>
+            </article>
+          </div>
+        </section>
+
+        {/* Contact / Footer */}
+        <footer className="border-t border-slate-800 pt-8 pb-20">
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 px-6">
+            <div>
+              <div className="text-slate-200 font-semibold">Say hello</div>
+              <div className="text-slate-400 text-sm mt-1">For commissions, press, or collabs: <a href="mailto:you@domain.com" className="text-pink-300">you@domain.com</a></div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {socialLinks.map((s) => (
+                <a key={s.name} href={s.href} target="_blank" rel="noreferrer" className="text-slate-300 px-2 py-1 rounded hover:text-pink-300 transition">{s.icon}</a>
+              ))}
+            </div>
+
+            <div className="text-sm text-slate-500">© {new Date().getFullYear()} Benzo — Vita Divina</div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}
